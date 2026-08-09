@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Booking Confirmed — Luxora AI</title>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/css/style.css" />
+</head>
+<body>
+
+<nav class="navbar">
+  <div class="navbar-inner">
+    <a href="index.html" class="logo">Luxora AI</a>
+    <div class="nav-links"></div>
+    <div class="nav-right"></div>
+  </div>
+</nav>
+
+<main class="container" id="confirmation-root">
+  <div class="confirmation-wrap">
+    <div class="check-circle">✓</div>
+    <h2>Booking Confirmed!</h2>
+    <p class="text-muted">Your luxury experience is all set.</p>
+
+    <div class="confirm-details">
+      <div class="row"><span>Booking ID</span><span id="conf-ref">—</span></div>
+      <div class="row"><span>Hotel</span><span id="conf-hotel">—</span></div>
+      <div class="row"><span>Check In</span><span id="conf-checkin">—</span></div>
+      <div class="row"><span>Check Out</span><span id="conf-checkout">—</span></div>
+      <div class="row"><span>Guests</span><span id="conf-guests">—</span></div>
+      <div class="row"><span>Total Amount</span><span id="conf-total">—</span></div>
+    </div>
+
+    <div style="display:flex;gap:14px;justify-content:center">
+      <a href="dashboard.html" class="btn btn-gold">View My Booking</a>
+      <a href="index.html" class="btn btn-outline">Back to Home</a>
+    </div>
+
+    <p class="text-muted" style="margin-top:24px;font-size:12px">A confirmation email has been sent to <span id="conf-email">—</span>. Need help? Contact our 24/7 concierge.</p>
+  </div>
+</main>
+
+<script>window.LUXORA_API_BASE = 'http://localhost:5000/api';</script>
+<script src="assets/js/api.js"></script>
+<script src="assets/js/confirmation.js"></script>
+</body>
+</html>

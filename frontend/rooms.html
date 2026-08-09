@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Select Your Room — Luxora AI</title>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/css/style.css" />
+</head>
+<body>
+
+<nav class="navbar">
+  <div class="navbar-inner">
+    <a href="index.html" class="logo">Luxora AI</a>
+    <div class="nav-links"></div>
+    <div class="nav-right" id="nav-auth"></div>
+  </div>
+</nav>
+
+<main class="container" style="padding-top:30px;padding-bottom:100px;max-width:900px">
+  <span class="eyebrow">Step 1 of 3</span>
+  <h1 style="font-size:32px;margin:8px 0 4px" id="rooms-hotel-name">Loading...</h1>
+  <p class="text-muted" id="rooms-hotel-location"></p>
+
+  <h3 style="margin:34px 0 18px">Select Your Room</h3>
+  <div id="rooms-list"></div>
+</main>
+
+<script>window.LUXORA_API_BASE = 'http://localhost:5000/api';</script>
+<script src="assets/js/api.js"></script>
+<script src="assets/js/rooms.js"></script>
+<script>
+(function(){
+  const el = document.getElementById('nav-auth');
+  if (typeof Auth !== 'undefined' && Auth.isLoggedIn()) {
+    const u = Auth.getUser();
+    el.innerHTML = `<a href="dashboard.html" class="avatar-btn">${(u.full_name||'U')[0].toUpperCase()}</a>`;
+  } else {
+    el.innerHTML = `<a href="login.html" class="btn btn-outline">Login</a>`;
+  }
+})();
+</script>
+</body>
+</html>

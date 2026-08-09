@@ -1,0 +1,139 @@
+{
+  "image_types": [
+    "cover",
+    "lobby",
+    "room",
+    "pool",
+    "restaurant"
+  ],
+  "hotels": [
+    {
+      "num": 1,
+      "slug": "nautilus-abyss-retreat",
+      "name": "Nautilus Abyss Retreat",
+      "category": "Underwater Hotel",
+      "country": "Maldives",
+      "city": "Ari Atoll"
+    },
+    {
+      "num": 2,
+      "slug": "canopy-verde-sanctuary",
+      "name": "Canopy Verde Sanctuary",
+      "category": "Treehouse Resort",
+      "country": "Costa Rica",
+      "city": "Monteverde"
+    },
+    {
+      "num": 3,
+      "slug": "maharajas-crown-palace",
+      "name": "Maharaja's Crown Palace",
+      "category": "Royal Palace Hotel",
+      "country": "India",
+      "city": "Udaipur"
+    },
+    {
+      "num": 4,
+      "slug": "ember-rim-volcano-lodge",
+      "name": "Ember Rim Volcano Lodge",
+      "category": "Volcano Edge Resort",
+      "country": "Indonesia",
+      "city": "Kintamani, Bali"
+    },
+    {
+      "num": 5,
+      "slug": "mirage-dunes-oasis",
+      "name": "Mirage Dunes Oasis",
+      "category": "Desert Oasis Resort",
+      "country": "Morocco",
+      "city": "Merzouga"
+    },
+    {
+      "num": 6,
+      "slug": "aurora-glass-domes",
+      "name": "Aurora Glass Domes",
+      "category": "Glass Igloo Resort",
+      "country": "Finland",
+      "city": "Rovaniemi"
+    },
+    {
+      "num": 7,
+      "slug": "emerald-canopy-eco-reserve",
+      "name": "Emerald Canopy Eco Reserve",
+      "category": "Rainforest Eco Resort",
+      "country": "Malaysia",
+      "city": "Danum Valley, Borneo"
+    },
+    {
+      "num": 8,
+      "slug": "solitude-private-island",
+      "name": "Solitude Private Island",
+      "category": "Private Island Resort",
+      "country": "Fiji",
+      "city": "Mamanuca Islands"
+    },
+    {
+      "num": 9,
+      "slug": "stoneglow-cave-sanctuary",
+      "name": "Stoneglow Cave Sanctuary",
+      "category": "Cave Luxury Hotel",
+      "country": "Turkey",
+      "city": "Cappadocia"
+    },
+    {
+      "num": 10,
+      "slug": "alpenglow-chalet-reserve",
+      "name": "Alpenglow Chalet Reserve",
+      "category": "Swiss Alpine Chalet Resort",
+      "country": "Switzerland",
+      "city": "Zermatt"
+    },
+    {
+      "num": 11,
+      "slug": "kokoro-zen-ryokan",
+      "name": "Kokoro Zen Ryokan",
+      "category": "Japanese Zen Ryokan",
+      "country": "Japan",
+      "city": "Hakone"
+    },
+    {
+      "num": 12,
+      "slug": "caldera-whitecliff-villas",
+      "name": "Caldera Whitecliff Villas",
+      "category": "Santorini Cliff Villas",
+      "country": "Greece",
+      "city": "Oia, Santorini"
+    },
+    {
+      "num": 13,
+      "slug": "serengeti-horizon-lodge",
+      "name": "Serengeti Horizon Lodge",
+      "category": "Safari Luxury Lodge",
+      "country": "Tanzania",
+      "city": "Serengeti National Park"
+    },
+    {
+      "num": 14,
+      "slug": "meridian-aegean-palace",
+      "name": "Meridian Aegean Palace",
+      "category": "Ancient Greek Coastal Palace Resort",
+      "country": "Greece",
+      "city": "Elounda, Crete"
+    },
+    {
+      "num": 15,
+      "slug": "celestia-atacama-domes",
+      "name": "Celestia Atacama Domes",
+      "category": "Stargazing Desert Dome Resort",
+      "country": "Chile",
+      "city": "San Pedro de Atacama"
+    },
+    {
+      "num": 16,
+      "slug": "floating-lotus-sanctuary",
+      "name": "Floating Lotus Sanctuary",
+      "category": "Floating Lotus Lake Resort",
+      "country": "Myanmar",
+      "city": "Inle Lake"
+    }
+  ]
+}

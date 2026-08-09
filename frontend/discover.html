@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Discover Stays — Luxora AI</title>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/css/style.css" />
+</head>
+<body>
+
+<nav class="navbar">
+  <div class="navbar-inner">
+    <a href="index.html" class="logo">Luxora AI</a>
+    <div class="nav-links">
+      <a href="discover.html">Discover</a>
+      <a href="dashboard.html">Control Center</a>
+    </div>
+    <div class="nav-right" id="nav-auth"></div>
+  </div>
+</nav>
+
+<main class="container" style="padding-top:40px">
+  <span class="eyebrow">Handpicked Luxury</span>
+  <h1 style="font-size:38px;margin:10px 0 6px">Discover Stays</h1>
+  <p class="text-muted">Extraordinary properties across every luxury category, matched to how you travel.</p>
+
+  <div class="filters-bar">
+    <input type="text" class="filter-select" id="filter-search" placeholder="Search city, country, category..." style="min-width:240px" />
+    <button class="btn btn-outline" id="filter-search-btn">Search</button>
+    <select class="filter-select" id="filter-category"><option value="">All Categories</option></select>
+    <select class="filter-select" id="filter-sort">
+      <option value="">Recommended</option>
+      <option value="price_asc">Price: Low to High</option>
+      <option value="price_desc">Price: High to Low</option>
+      <option value="rating">Top Rated</option>
+      <option value="newest">Newest</option>
+    </select>
+    <span class="results-count" id="results-count"></span>
+  </div>
+
+  <div class="grid" id="discover-grid"></div>
+</main>
+
+<footer class="footer">
+  <div class="container">
+    <div class="footer-bottom">
+      <span>© 2026 Luxora AI. All fictional properties for demonstration.</span>
+    </div>
+  </div>
+</footer>
+
+<script>window.LUXORA_API_BASE = 'http://localhost:5000/api';</script>
+<script src="assets/js/api.js"></script>
+<script src="assets/js/discover.js"></script>
+<script src="assets/js/concierge.js"></script>
+<script>
+(function(){
+  const el = document.getElementById('nav-auth');
+  if (typeof Auth !== 'undefined' && Auth.isLoggedIn()) {
+    const u = Auth.getUser();
+    el.innerHTML = `<a href="dashboard.html" class="avatar-btn">${(u.full_name||'U')[0].toUpperCase()}</a>`;
+  } else {
+    el.innerHTML = `<a href="login.html" class="btn btn-outline">Login</a>`;
+  }
+})();
+</script>
+</body>
+</html>

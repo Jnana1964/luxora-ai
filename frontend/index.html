@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Luxora AI — The World of Luxury, Designed for You</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/css/style.css" />
+</head>
+<body>
+
+<nav class="navbar">
+  <div class="navbar-inner">
+    <a href="index.html" class="logo">Luxora AI</a>
+    <div class="nav-links">
+      <a href="discover.html">Discover</a>
+      <a href="#collections">Travel Hub</a>
+      <a href="#" onclick="alert('Open the AI concierge in the bottom-right corner.')">AI Concierge</a>
+      <a href="dashboard.html">Control Center</a>
+    </div>
+    <div class="nav-right" id="nav-auth"></div>
+  </div>
+</nav>
+
+<header class="hero">
+  <div class="hero-bg" style="background-image:url('assets/images/hero.jpg');background-size:cover;background-position:center;"></div>
+  <div class="hero-content">
+    <span class="eyebrow">Luxury Travel OS</span>
+    <h1>The World of Luxury,<br /><span style="color:var(--gold-bright)">Designed for You</span></h1>
+    <p>AI-powered recommendations, handpicked extraordinary stays, and journeys planned entirely around you.</p>
+    <div class="search-bar">
+      <div class="search-field">
+        <label>Destination</label>
+        <input type="text" id="search-destination" placeholder="Where do you want to go?" />
+      </div>
+      <div class="search-field">
+        <label>Check In — Check Out</label>
+        <input type="text" placeholder="Select dates" onfocus="this.type='date'" />
+      </div>
+      <div class="search-field" style="display:flex; flex-direction:row; align-items:center; gap:20px;">
+        <div>
+          <label>Guests</label>
+          <select id="search-guests"><option>1 Guest</option><option>2 Guests</option><option>Family (4)</option></select>
+        </div>
+        <div>
+          <label>Trip Purpose</label>
+          <select id="search-purpose">
+            <option value="leisure">Leisure</option>
+            <option value="honeymoon">Honeymoon</option>
+            <option value="business">Business</option>
+            <option value="family">Family</option>
+            <option value="solo">Solo</option>
+            <option value="adventure">Adventure</option>
+          </select>
+        </div>
+      </div>
+      <button class="btn btn-gold" id="design-journey-btn">✦ Design My Journey</button>
+    </div>
+    </div>
+  </div>
+</header>
+
+<main class="container">
+
+  <section class="section" id="collections">
+    <div class="section-head">
+      <div>
+        <span class="eyebrow">Handpicked For You</span>
+        <h2>Luxury Collections</h2>
+      </div>
+      <a class="view-all" href="discover.html">View all →</a>
+    </div>
+    <div class="grid" id="collections-grid">
+      <div class="loader">Loading luxury collections...</div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="section-head">
+      <div>
+        <span class="eyebrow">Trending Now</span>
+        <h2>Most Booked This Season</h2>
+      </div>
+    </div>
+    <div class="grid grid-4" id="trending-grid"></div>
+  </section>
+
+  <section class="section">
+    <div class="feature-strip">
+      <div class="feature-item"><span class="icon">◆</span><div><h4>AI Curated</h4><p>Personalized for you</p></div></div>
+      <div class="feature-item"><span class="icon">♛</span><div><h4>Premium Stays</h4><p>Handpicked luxury</p></div></div>
+      <div class="feature-item"><span class="icon">$</span><div><h4>Best Rates</h4><p>Exclusive pricing</p></div></div>
+      <div class="feature-item"><span class="icon">☎</span><div><h4>24/7 Concierge</h4><p>Always with you</p></div></div>
+    </div>
+  </section>
+
+</main>
+
+<footer class="footer">
+  <div class="container">
+    <div class="footer-bottom">
+      <span>© 2026 Luxora AI. All fictional properties for demonstration.</span>
+      <span>AI-powered luxury travel operating system</span>
+    </div>
+  </div>
+</footer>
+
+<script>window.LUXORA_API_BASE = 'http://localhost:5000/api';</script>
+<script src="assets/js/api.js"></script>
+<script src="assets/js/home.js"></script>
+<script src="assets/js/concierge.js"></script>
+<script>
+(function(){
+  const el = document.getElementById('nav-auth');
+  if (typeof Auth !== 'undefined' && Auth.isLoggedIn()) {
+    const u = Auth.getUser();
+    el.innerHTML = `<a href="dashboard.html" class="avatar-btn">${(u.full_name||'U')[0].toUpperCase()}</a>`;
+  } else {
+    el.innerHTML = `<a href="login.html" class="btn btn-outline">Login</a>`;
+  }
+})();
+</script>
+</body>
+</html>

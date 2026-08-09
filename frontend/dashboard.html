@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Control Center — Luxora AI</title>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/css/style.css" />
+</head>
+<body>
+
+<nav class="navbar">
+  <div class="navbar-inner">
+    <a href="index.html" class="logo">Luxora AI</a>
+    <div class="nav-links">
+      <a href="discover.html">Discover</a>
+      <a href="dashboard.html">Control Center</a>
+    </div>
+    <div class="nav-right"><a href="#" onclick="Auth.logout()" class="btn btn-outline">Log Out</a></div>
+  </div>
+</nav>
+
+<main class="container" style="padding-top:30px;padding-bottom:100px">
+  <span class="eyebrow">Control Center</span>
+  <h1 style="font-size:34px;margin:8px 0 30px">Welcome back, <span id="dash-username">—</span></h1>
+
+  <div class="stat-grid">
+    <div class="stat-card"><div class="value" id="stat-trips">—</div><div class="label">Total Trips</div></div>
+    <div class="stat-card"><div class="value" id="stat-upcoming">—</div><div class="label">Upcoming</div></div>
+    <div class="stat-card"><div class="value" id="stat-favorites">—</div><div class="label">Favorites</div></div>
+    <div class="stat-card"><div class="value" id="stat-spent">—</div><div class="label">Total Spent</div></div>
+  </div>
+
+  <h3 style="margin-bottom:16px">My Bookings</h3>
+  <div id="bookings-list" style="margin-bottom:50px"></div>
+
+  <h3 style="margin-bottom:16px">Favorites</h3>
+  <div class="grid" id="favorites-list"></div>
+</main>
+
+<script>window.LUXORA_API_BASE = 'http://localhost:5000/api';</script>
+<script src="assets/js/api.js"></script>
+<script src="assets/js/dashboard.js"></script>
+<script src="assets/js/concierge.js"></script>
+</body>
+</html>

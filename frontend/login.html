@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Login — Luxora AI</title>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/css/style.css" />
+</head>
+<body>
+
+<nav class="navbar">
+  <div class="navbar-inner">
+    <a href="index.html" class="logo">Luxora AI</a>
+    <div class="nav-links"></div>
+    <div class="nav-right"></div>
+  </div>
+</nav>
+
+<div class="container">
+  <div class="auth-card">
+    <div style="text-align:center;margin-bottom:26px">
+      <span class="logo" style="font-size:24px">Luxora AI</span>
+      <h3 style="margin-top:14px">Welcome Back</h3>
+      <p class="text-muted" style="font-size:13px">Sign in to continue your luxury journey</p>
+    </div>
+
+    <div style="display:flex;border-bottom:1px solid var(--border-soft);margin-bottom:24px">
+      <button id="tab-login" class="tab-btn active" style="flex:1;text-align:center">Login</button>
+      <button id="tab-signup" class="tab-btn" style="flex:1;text-align:center">Sign Up</button>
+    </div>
+
+    <form id="login-form">
+      <div class="form-group">
+        <label>Email</label>
+        <input type="email" id="login-email" required placeholder="you@example.com" />
+      </div>
+      <div class="form-group">
+        <label>Password</label>
+        <input type="password" id="login-password" required placeholder="••••••••" />
+      </div>
+      <p id="login-error" style="color:#d97a6c;font-size:13px;margin-bottom:12px"></p>
+      <button type="submit" class="btn btn-gold btn-block">Login</button>
+    </form>
+
+    <form id="signup-form" style="display:none">
+      <div class="form-group">
+        <label>Full Name</label>
+        <input type="text" id="signup-name" required placeholder="Jnana Bollu" />
+      </div>
+      <div class="form-group">
+        <label>Email</label>
+        <input type="email" id="signup-email" required placeholder="you@example.com" />
+      </div>
+      <div class="form-group">
+        <label>Password</label>
+        <input type="password" id="signup-password" required placeholder="At least 6 characters" />
+      </div>
+      <div class="form-group">
+        <label>Travel Style</label>
+        <select id="signup-style">
+          <option value="leisure">Leisure</option>
+          <option value="business">Business</option>
+          <option value="honeymoon">Honeymoon</option>
+          <option value="family">Family</option>
+          <option value="solo">Solo</option>
+          <option value="adventure">Adventure</option>
+        </select>
+      </div>
+      <p id="signup-error" style="color:#d97a6c;font-size:13px;margin-bottom:12px"></p>
+      <button type="submit" class="btn btn-gold btn-block">Create Account</button>
+    </form>
+
+    <p class="auth-switch">By continuing, you agree to Luxora AI's Terms of Service and Privacy Policy.</p>
+  </div>
+</div>
+
+<script>window.LUXORA_API_BASE = 'http://localhost:5000/api';</script>
+<script src="assets/js/api.js"></script>
+<script src="assets/js/login.js"></script>
+</body>
+</html>

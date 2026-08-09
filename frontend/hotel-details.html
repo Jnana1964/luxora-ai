@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Hotel Details — Luxora AI</title>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/css/style.css" />
+</head>
+<body>
+
+<nav class="navbar">
+  <div class="navbar-inner">
+    <a href="index.html" class="logo">Luxora AI</a>
+    <div class="nav-links">
+      <a href="discover.html">Discover</a>
+      <a href="dashboard.html">Control Center</a>
+    </div>
+    <div class="nav-right" id="nav-auth"></div>
+  </div>
+</nav>
+
+<main class="container" id="detail-root" style="padding-top:30px;padding-bottom:100px">
+
+  <div class="detail-header">
+    <div class="detail-title">
+      <span class="eyebrow" id="hotel-category">Category</span>
+      <h1 id="hotel-name">Loading...</h1>
+      <div class="detail-meta">
+        <span id="hotel-location">—</span>
+        <span id="hotel-rating">—</span>
+        <span class="match-pill" id="match-score-pill">AI Match</span>
+      </div>
+    </div>
+    <div class="detail-price-box">
+      <div class="amount" id="hotel-price">—</div>
+      <div class="unit">per night, taxes extra</div>
+      <a class="btn btn-gold btn-block" style="margin-top:16px" id="cta-rooms">Check Availability</a>
+    </div>
+  </div>
+
+  <div class="gallery-hero" id="gallery"></div>
+
+  <div class="ai-panel">
+    <h4>Why Luxora Recommends It</h4>
+    <p id="ai-match-text">Loading AI recommendation...</p>
+  </div>
+
+  <div class="tabs">
+    <button class="tab-btn active">Overview</button>
+    <button class="tab-btn">Amenities</button>
+    <button class="tab-btn">Reviews</button>
+  </div>
+
+  <section>
+    <h3 style="margin-bottom:14px">About This Stay</h3>
+    <p class="text-secondary" id="hotel-about" style="max-width:820px"></p>
+  </section>
+
+  <section style="margin-top:44px">
+    <h3 style="margin-bottom:18px">Amenities & Experiences</h3>
+    <div class="amenity-grid" id="amenity-grid"></div>
+  </section>
+
+  <section style="margin-top:44px">
+    <h3 style="margin-bottom:18px">Good to Know</h3>
+    <div class="amenity-grid">
+      <div class="amenity-item">✈ Nearest airport: <span id="info-airport" style="color:var(--text-primary);margin-left:4px"></span></div>
+      <div class="amenity-item">📍 Nearby: <span id="info-attraction" style="color:var(--text-primary);margin-left:4px"></span></div>
+      <div class="amenity-item">☀ Best season: <span id="info-season" style="color:var(--text-primary);margin-left:4px"></span></div>
+      <div class="amenity-item">🕒 Check-in: <span id="info-checkin" style="color:var(--text-primary);margin-left:4px"></span></div>
+      <div class="amenity-item">🕒 Check-out: <span id="info-checkout" style="color:var(--text-primary);margin-left:4px"></span></div>
+      <div class="amenity-item">✎ <span id="info-cancellation" style="color:var(--text-primary);margin-left:4px"></span></div>
+    </div>
+  </section>
+
+  <section class="ai-panel" style="margin-top:44px">
+    <h4>AI Trip Planner</h4>
+    <div style="display:flex;gap:14px;align-items:flex-end;flex-wrap:wrap;margin:14px 0">
+      <div class="form-group" style="margin-bottom:0">
+        <label>Trip Length</label>
+        <select id="itinerary-days" class="filter-select">
+          <option value="2">2 Days</option>
+          <option value="3" selected>3 Days</option>
+          <option value="5">5 Days</option>
+          <option value="7">7 Days</option>
+        </select>
+      </div>
+      <div class="form-group" style="margin-bottom:0">
+        <label>Purpose</label>
+        <select id="itinerary-purpose" class="filter-select">
+          <option value="honeymoon">Honeymoon</option>
+          <option value="family">Family</option>
+          <option value="business">Business</option>
+          <option value="solo">Solo</option>
+          <option value="adventure">Adventure</option>
+        </select>
+      </div>
+      <button class="btn btn-gold" id="gen-itinerary-btn">Generate Itinerary</button>
+      <button class="btn btn-outline" id="gen-packing-btn">Generate Packing List</button>
+    </div>
+    <div id="itinerary-output" style="margin-top:10px"></div>
+    <div id="packing-output" style="margin-top:10px"></div>
+  </section>
+
+  <section style="margin-top:44px">
+    <h3 style="margin-bottom:18px">Guest Reviews</h3>
+    <div id="reviews-list"></div>
+  </section>
+
+</main>
+
+<footer class="footer">
+  <div class="container">
+    <div class="footer-bottom"><span>© 2026 Luxora AI.</span></div>
+  </div>
+</footer>
+
+<script>window.LUXORA_API_BASE = 'http://localhost:5000/api';</script>
+<script src="assets/js/api.js"></script>
+<script src="assets/js/hotel-details.js"></script>
+<script src="assets/js/concierge.js"></script>
+<script>
+(function(){
+  const el = document.getElementById('nav-auth');
+  if (typeof Auth !== 'undefined' && Auth.isLoggedIn()) {
+    const u = Auth.getUser();
+    el.innerHTML = `<a href="dashboard.html" class="avatar-btn">${(u.full_name||'U')[0].toUpperCase()}</a>`;
+  } else {
+    el.innerHTML = `<a href="login.html" class="btn btn-outline">Login</a>`;
+  }
+})();
+</script>
+</body>
+</html>
