@@ -2,184 +2,85 @@
 
 # 🏝️ Luxora AI
 
-### Luxury Travel Operating System
+### A Luxury Travel Operating System
 
-**Discover → AI Match → Itinerary → Rooms → Checkout → Concierge**
+Discover → AI Match → Itinerary → Rooms → **Checkout** → Concierge
 
-![status](https://img.shields.io/badge/status-runs%20locally-orange)
-![Node.js](https://img.shields.io/badge/Node.js-Express-5FA04E?logo=node.js&logoColor=white)
-![MySQL](https://img.shields.io/badge/MySQL-schema%20%2B%20seed-4479A1?logo=mysql&logoColor=white)
-![Gemini](https://img.shields.io/badge/Gemini-2.5%20Flash-8E75B2)
-![Auth](https://img.shields.io/badge/Auth-JWT%20%2B%20bcrypt-000000)
+![status](https://img.shields.io/badge/status-running-3FB950)
+![live](https://img.shields.io/badge/live-luxora--ai--travel.vercel.app-000000?logo=vercel&logoColor=white)
+![Node.js](https://img.shields.io/badge/Node.js-Express-5FA04E?logo=nodedotjs&logoColor=white)
+![MySQL](https://img.shields.io/badge/MySQL-7%20tables-4479A1?logo=mysql&logoColor=white)
+![TiDB](https://img.shields.io/badge/TiDB-Cloud-DD0031?logo=tidb&logoColor=white)
+![Gemini](https://img.shields.io/badge/Gemini-API-8E75B2?logo=googlegemini&logoColor=white)
+![Auth](https://img.shields.io/badge/Auth-JWT%20%2B%20bcrypt-000000?logo=jsonwebtokens&logoColor=white)
 ![Frontend](https://img.shields.io/badge/Frontend-vanilla%20JS-F7DF1E?logo=javascript&logoColor=black)
+![offline](https://img.shields.io/badge/runs%20without-an%20API%20key-5EEAD4)
 
-**Sixteen curated properties. One AI that knows why each one fits you.**
+**Sixteen curated properties. One AI that explains why each one fits you.**
 
-Not deployed. Clone it and it runs in about five minutes. [Jump to Quick start](#quick-start).
+🌐 **[Try it live](https://luxora-ai-travel.vercel.app)** · 🏨 [Browse the stays](https://luxora-ai-travel.vercel.app/discover.html) · 🚀 [Run it yourself](#-running-it) · 🧭 [Architecture](#%EF%B8%8F-architecture)
+
+*Most booking sites show you a list. This one tells you why a place suits you, then plans the trip around it.*
 
 </div>
 
 ---
 
-<!-- SCREENSHOTS: when you have them, save six PNGs into docs/screenshots/
-     named home.png discover.png hotel-details.png concierge.png rooms.png dashboard.png
-     then delete this comment and the two marker lines around the block below. -->
-<!-- SCREENSHOT BLOCK START
+## 🌐 Live
 
-## 📸 What it looks like
+**[luxora-ai-travel.vercel.app](https://luxora-ai-travel.vercel.app)**
 
-| Home | Discover |
-|:---:|:---:|
-| ![Home](docs/screenshots/home.png) | ![Discover](docs/screenshots/discover.png) |
-| Luxury Collections landing page | Full browser with filters |
+Browse, search, get AI match scores and chat with the concierge without an account. Sign up only when you want to confirm a booking, save a favourite or write a review.
 
-| Hotel details | AI concierge |
-|:---:|:---:|
-| ![Hotel details](docs/screenshots/hotel-details.png) | ![Concierge](docs/screenshots/concierge.png) |
-| Gallery, amenities, AI match, itinerary, reviews | Floating chat, present on every page |
+Two honest notes about the hosted copy.
 
-| Rooms and checkout | Dashboard |
-|:---:|:---:|
-| ![Rooms](docs/screenshots/rooms.png) | ![Dashboard](docs/screenshots/dashboard.png) |
-| Room selection through to confirmation | Trips, spend stats, favourites |
+No real payment is taken. Every booking is a demo booking, and every property is fictional.
+
+It answers from a free model quota, so each visitor has a daily AI allowance. When it runs out, the site says so plainly and everything else keeps working.
 
 ---
 
-SCREENSHOT BLOCK END -->
+## 🏨 The stays
 
-## What it does
+| Nautilus Abyss Retreat | Maharaja's Crown Palace |
+|:---:|:---:|
+| ![Nautilus Abyss Retreat](frontend/LUXORA%20UPLOADS/HOTEL%201/COVER%201.jpeg) | ![Maharaja's Crown Palace](frontend/LUXORA%20UPLOADS/HOTEL%203/COVER%203.jpeg) |
+| **Aurora Glass Domes** | **Meridian Aegean Palace** |
+| ![Aurora Glass Domes](frontend/LUXORA%20UPLOADS/HOTEL%206/COVER%206.jpeg) | ![Meridian Aegean Palace](frontend/LUXORA%20UPLOADS/HOTEL%2014/COVER%2014.jpeg) |
 
-A booking platform for sixteen luxury properties, one per category, where the AI does more than answer questions.
+---
+
+## ✨ What it does
 
 | Feature | What actually happens |
 |---|---|
-| **AI match scoring** | Gemini reads the property against the traveller's stated preferences and explains the fit in plain language, rather than returning a number with no reasoning |
-| **Itinerary generation** | A day by day plan produced for the specific property and stay length |
-| **Packing list** | Generated against the destination, the season and the planned activities |
-| **Concierge chat** | A floating assistant on every page, aware of the property being viewed |
-| **Booking flow** | Room selection, checkout, confirmation, all persisted |
-| **Dashboard** | Trips, spend statistics and favourites per user |
-
-### Graceful degradation
-
-Every AI endpoint falls back to deterministic pre written content when `GEMINI_API_KEY` is absent or the free tier rate limit is reached. The site stays usable and never errors out. The AI output simply reads generic until the limit resets. This is deliberate: a product that dies when its model provider is unavailable is not a product.
+| **AI match scoring** | Gemini reads the property against the traveller's preferences and explains the fit in one plain sentence, not just a number |
+| **Itinerary generation** | A day by day plan for the chosen property, trip length and purpose |
+| **Packing list** | Written for the destination, its climate and the length of the stay |
+| **Concierge chat** | Short answers that recommend only real Luxora stays, and say so when there is none in the place you asked for |
+| **Booking flow** | Room selection, checkout and confirmation, all saved. Logging in halfway brings you back to the same booking with your details still filled in |
+| **Control Center** | Trips, total spend and favourites for each user |
 
 ---
 
-## Architecture
+## 🛟 It keeps working when the AI does not
 
-```
-luxora-ai/
-├── backend/                            Node + Express API
-│   ├── database/
-│   │   ├── schema.sql                  users, hotels, rooms, bookings, favorites, reviews, ai_itineraries
-│   │   └── seed.sql                    16 hotels, 3 rooms each, fully populated
-│   ├── controllers/                    auth, hotels, bookings, favorites, reviews, ai
-│   ├── routes/                         Express routers
-│   ├── services/gemini.service.js      Every AI prompt lives here, nowhere else
-│   ├── middleware/                     JWT guard, Multer upload config
-│   └── server.js
-├── frontend/                           Static HTML, CSS, JS. No build step.
-│   ├── index.html                      Home, Luxury Collections
-│   ├── discover.html                   Hotel browser with filters
-│   ├── hotel-details.html              Gallery, amenities, AI match, itinerary, packing, reviews
-│   ├── rooms.html  booking.html  confirmation.html
-│   ├── dashboard.html                  Trips, spend stats, favourites
-│   ├── login.html
-│   └── assets/css/style.css            Dark and gold design system
-│       assets/js/                      One file per page, plus shared api.js and concierge.js
-└── scripts/hotels_index.json           Machine readable slug and category index
-```
+A product that dies when its model provider is unavailable is not a product. So there are three layers:
 
-### The AI boundary
-
-Every controller calls a four function interface, never the provider directly:
-
-```js
-explainMatch(), generateItinerary(), generatePackingList(), conciergeReply()
-```
-
-Swapping Gemini for another provider touches exactly two files: `gemini.service.js` and one `require` line in `ai.controller.js`. That boundary was drawn on purpose, because a model provider is a dependency you should expect to replace.
-
----
-
-## Quick start
-
-**Requires:** Node 18 or newer, MySQL 8, and a Gemini API key from [aistudio.google.com/apikey](https://aistudio.google.com/apikey) (optional, the app runs without one).
-
-### Run it
-
-Copy `backend/.env.example` to `backend/.env`, fill in your MySQL password and a `JWT_SECRET`, then:
-
-```bash
-cd backend
-npm install
-npm run setup
-npm start
-```
-
-Open `http://localhost:5000`. The backend serves the website too, so there is no second command.
-
-`npm run setup` creates the tables and loads the 16 hotels. It is safe to run again: if hotels already exist it changes nothing.
-
-| Variable | Notes |
+| Layer | What it does |
 |---|---|
-| `DB_HOST` `DB_USER` `DB_PASSWORD` `DB_NAME` | MySQL credentials |
-| `JWT_SECRET` | Any long random string |
-| `GEMINI_API_KEY` | Optional. Without it, AI endpoints serve fallback content |
-| `GEMINI_MODEL` | Defaults to `gemini-2.5-flash` |
-| `CLIENT_ORIGIN` | The exact URL the frontend is served from, for CORS |
-| `DB_SSL` | `true` for hosted MySQL such as TiDB Cloud, empty locally |
-
-Health check: `http://localhost:5000/api/health`
-
-### Deploy
-
-`vercel.json` is ready: Vercel serves `frontend/` from its CDN and runs the API as one function through `api/index.js`. Set the same variables in the Vercel project settings.
+| **Backup models** | If the first Gemini model is busy or closed, the request moves on to the next one |
+| **Prepared content** | Match scores, itineraries and packing lists fall back to written content, and the concierge says it is unavailable |
+| **Daily allowance** | Visitors get 15 AI requests a day and members get 50, counted in the database, so one person cannot use up the quota for everyone |
 
 ---
 
-## Hotel catalogue
+## 🏗️ Architecture
 
-| # | Property | Category |
-|---|---|---|
-| 1 | Nautilus Abyss Retreat | Underwater |
-| 2 | Canopy Verde Sanctuary | Treehouse |
-| 3 | Maharaja's Crown Palace | Royal Palace |
-| 4 | Ember Rim Volcano Lodge | Volcano Edge |
-| 5 | Mirage Dunes Oasis | Desert Oasis |
-| 6 | Aurora Glass Domes | Glass Igloo |
-| 7 | Emerald Canopy Eco Reserve | Rainforest Eco |
-| 8 | Solitude Private Island | Private Island |
-| 9 | Stoneglow Cave Sanctuary | Cave Luxury |
-| 10 | Alpenglow Chalet Reserve | Swiss Alpine |
-| 11 | Kokoro Zen Ryokan | Japanese Ryokan |
-| 12 | Caldera Whitecliff Villas | Santorini Cliff |
-| 13 | Serengeti Horizon Lodge | Safari Lodge |
-| 14 | Meridian Aegean Palace | Greek Coastal |
-| 15 | Celestia Atacama Domes | Stargazing Dome |
-| 16 | Floating Lotus Sanctuary | Floating Lake |
-
-Every name, description, price and location is original and fictional. No real property or brand is referenced.
-
----
-
-## Honest scope
-
-**Working end to end:** database schema and seed, full CRUD across six resource groups, JWT authentication with bcrypt hashed passwords, image upload handling, the complete booking flow, favourites, reviews, and all four Gemini features with deterministic fallbacks.
-
-**Not included:** real payment processing. The booking flow marks a payment as paid immediately and a processor such as Stripe or Razorpay would need wiring before this went anywhere near a real transaction. There is no admin analytics interface either, though the bookings table supports deriving revenue, bookings and occupancy.
-
-This section exists because a README that only lists what works is a sales page, not documentation.
-
----
-
-## Author
-
-**Bollu Jnana Keerthana** · B.Tech Computer Science and Engineering, SRM Institute of Science and Technology
-
-[github.com/Jnana1964](https://github.com/Jnana1964) · [jnana1964.github.io](https://jnana1964.github.io)
-
-## License
-
-MIT
+```
+Browser
+   │
+   ▼
+Vercel ──── frontend/        static pages and photos, served from the CDN
+   │
+   └─────── api/index.js     the
