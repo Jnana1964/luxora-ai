@@ -1,6 +1,7 @@
 const express = require('express');
 const cors = require('cors');
-require('dotenv').config();
+const path = require('path');
+require('dotenv').config({ path: path.join(__dirname, '.env') });
 
 const authRoutes = require('./routes/auth.routes');
 const hotelRoutes = require('./routes/hotels.routes');
@@ -11,7 +12,8 @@ const aiRoutes = require('./routes/ai.routes');
 
 const app = express();
 
-app.use(cors({ origin: process.env.CLIENT_ORIGIN || '*' }));
+const allowedOrigins = (process.env.CLIENT_ORIGIN || '').split(',').map(s => s.trim()).filter(Boolean);
+app.use(cors({ origin: allowedOrigins.length ? allowedOrigins : '*' }));
 app.use(express.json());
 app.use('/uploads', express.static('uploads'));
 
@@ -26,6 +28,10 @@ app.use('/api/favorites', favoriteRoutes);
 app.use('/api/reviews', reviewRoutes);
 app.use('/api/ai', aiRoutes);
 
+// Locally the backend also serves the website, so one command runs everything.
+// On Vercel the CDN serves these files instead.
+app.use(express.static(path.join(__dirname, '..', 'frontend')));
+
 app.use((req, res) => {
   res.status(404).json({ error: 'Route not found' });
 });
@@ -36,4 +42,8 @@ app.use((err, req, res, next) => {
 });
 
 const PORT = process.env.PORT || 5000;
-app.listen(PORT, () => console.log(`Luxora AI backend running on port ${PORT}`));
+if (require.main === module) {
+  app.listen(PORT, () => console.log(`Luxora AI running: open http://localhost:${PORT}`));
+}
+
+module.exports = app;

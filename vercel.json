@@ -1,0 +1,9 @@
+{
+  "$schema": "https://openapi.vercel.sh/vercel.json",
+  "framework": null,
+  "installCommand": "npm install --prefix backend --omit=dev",
+  "buildCommand": null,
+  "outputDirectory": "frontend",
+  "functions": { "api/index.js": { "maxDuration": 60, "excludeFiles": "frontend/**" } },
+  "rewrites": [{ "source": "/api/(.*)", "destination": "/api/index" }]
+}

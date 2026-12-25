@@ -15,6 +15,7 @@ async function loadHotel() {
     window.LUXORA_PAGE_CONTEXT = { hotel: hotel.hotel_name, city: hotel.city, category: hotel.category };
     renderHotel(hotel);
     loadAIMatch(hotel);
+    loadFavoriteState(hotel);
   } catch (err) {
     root.innerHTML = `<div class="empty-state">Could not load this hotel. (${err.message})</div>`;
   }
@@ -55,8 +56,8 @@ function renderHotel(h) {
     ? h.reviews.map(r => `
         <div class="room-card" style="align-items:flex-start">
           <div class="room-info">
-            <h4>${r.full_name} <span class="text-muted" style="font-weight:400;font-size:12px">★ ${r.rating}</span></h4>
-            <p class="text-secondary" style="font-size:13px">${r.comment || ''}</p>
+            <h4>${esc(r.full_name)} <span class="text-muted" style="font-weight:400;font-size:12px">★ ${r.rating}</span></h4>
+            <p class="text-secondary" style="font-size:13px">${esc(r.comment)}</p>
           </div>
         </div>`).join('')
     : '<p class="text-muted">No reviews yet — be the first to stay and share your experience.</p>';
@@ -84,9 +85,9 @@ async function generateItinerary() {
     box.innerHTML = itinerary.map(d => `
       <div class="room-card" style="align-items:flex-start">
         <div class="room-info">
-          <h4>Day ${d.day}: ${d.title}</h4>
+          <h4>Day ${d.day}: ${esc(d.title)}</h4>
           <ul style="padding-left:18px;color:var(--text-secondary);font-size:13px;line-height:1.8">
-            ${d.activities.map(a => `<li>${a}</li>`).join('')}
+            ${d.activities.map(a => `<li>${esc(a)}</li>`).join('')}
           </ul>
         </div>
       </div>`).join('');
@@ -104,9 +105,9 @@ async function generatePacking() {
     box.innerHTML = categories.map(c => `
       <div class="room-card" style="align-items:flex-start">
         <div class="room-info">
-          <h4>${c.name}</h4>
+          <h4>${esc(c.name)}</h4>
           <ul style="padding-left:18px;color:var(--text-secondary);font-size:13px;line-height:1.8">
-            ${c.items.map(i => `<li>${i}</li>`).join('')}
+            ${c.items.map(i => `<li>${esc(i)}</li>`).join('')}
           </ul>
         </div>
       </div>`).join('');
@@ -115,8 +116,58 @@ async function generatePacking() {
   }
 }
 
+let isFavorite = false;
+
+function paintFavorite() {
+  document.getElementById('fav-btn').textContent = isFavorite ? '♥ Saved' : '♡ Save to Favorites';
+}
+
+async function loadFavoriteState(hotel) {
+  if (!Auth.isLoggedIn()) return;
+  try {
+    const saved = await FavoritesAPI.list();
+    isFavorite = saved.some(h => h.id === hotel.id);
+    paintFavorite();
+  } catch (err) { /* button still works */ }
+}
+
+async function toggleFavorite() {
+  if (!Auth.isLoggedIn()) { window.location.href = 'login.html'; return; }
+  const btn = document.getElementById('fav-btn');
+  btn.disabled = true;
+  try {
+    await (isFavorite ? FavoritesAPI.remove(currentHotel.id) : FavoritesAPI.add(currentHotel.id));
+    isFavorite = !isFavorite;
+    paintFavorite();
+  } catch (err) {
+    btn.textContent = err.message;
+  }
+  btn.disabled = false;
+}
+
+async function submitReview(e) {
+  e.preventDefault();
+  if (!Auth.isLoggedIn()) { window.location.href = 'login.html'; return; }
+  const msg = document.getElementById('review-message');
+  const comment = document.getElementById('review-comment');
+  try {
+    await ReviewsAPI.create({ hotelId: currentHotel.id, rating: Number(document.getElementById('review-rating').value), comment: comment.value.trim() });
+    comment.value = '';
+    msg.textContent = 'Thank you, your review is posted.';
+    renderHotel(currentHotel = await HotelsAPI.getBySlug(currentHotel.slug));
+  } catch (err) {
+    msg.textContent = err.message;
+  }
+}
+
 document.addEventListener('DOMContentLoaded', () => {
   loadHotel();
+  document.getElementById('fav-btn').addEventListener('click', toggleFavorite);
+  document.getElementById('review-form').addEventListener('submit', submitReview);
+  document.querySelectorAll('.tabs .tab-btn').forEach(btn => btn.addEventListener('click', () => {
+    document.querySelectorAll('.tabs .tab-btn').forEach(b => b.classList.toggle('active', b === btn));
+    document.getElementById(btn.dataset.target).scrollIntoView({ behavior: 'smooth' });
+  }));
   document.getElementById('gen-itinerary-btn').addEventListener('click', generateItinerary);
   document.getElementById('gen-packing-btn').addEventListener('click', generatePacking);
 });

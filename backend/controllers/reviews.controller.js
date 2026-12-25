@@ -18,12 +18,16 @@ exports.create = async (req, res) => {
   try {
     const { hotelId, rating, title, comment } = req.body;
     if (!hotelId || !rating) return res.status(400).json({ error: 'hotelId and rating are required' });
+    if (!(rating >= 1 && rating <= 5)) return res.status(400).json({ error: 'rating must be between 1 and 5' });
     const [result] = await pool.query(
       'INSERT INTO reviews (user_id, hotel_id, rating, title, comment) VALUES (?, ?, ?, ?, ?)',
       [req.user.id, hotelId, rating, title || null, comment || null]
     );
-    const [[agg]] = await pool.query('SELECT AVG(rating) as avgRating, COUNT(*) as cnt FROM reviews WHERE hotel_id = ?', [hotelId]);
-    await pool.query('UPDATE hotels SET rating = ?, review_count = ? WHERE id = ?', [agg.avgRating, agg.cnt, hotelId]);
+    // Blend into the seeded rating, so the first review does not reset a hotel from 612 reviews to 1.
+    await pool.query(
+      'UPDATE hotels SET rating = (rating * review_count + ?) / (review_count + 1), review_count = review_count + 1 WHERE id = ?',
+      [rating, hotelId]
+    );
     res.status(201).json({ id: result.insertId, success: true });
   } catch (err) {
     res.status(500).json({ error: err.message });

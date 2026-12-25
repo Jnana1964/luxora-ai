@@ -36,6 +36,7 @@
       <div class="amount" id="hotel-price">—</div>
       <div class="unit">per night, taxes extra</div>
       <a class="btn btn-gold btn-block" style="margin-top:16px" id="cta-rooms">Check Availability</a>
+      <button class="btn btn-outline btn-block" style="margin-top:10px" id="fav-btn">♡ Save to Favorites</button>
     </div>
   </div>
 
@@ -47,17 +48,17 @@
   </div>
 
   <div class="tabs">
-    <button class="tab-btn active">Overview</button>
-    <button class="tab-btn">Amenities</button>
-    <button class="tab-btn">Reviews</button>
+    <button class="tab-btn active" data-target="sec-overview">Overview</button>
+    <button class="tab-btn" data-target="sec-amenities">Amenities</button>
+    <button class="tab-btn" data-target="sec-reviews">Reviews</button>
   </div>
 
-  <section>
+  <section id="sec-overview" style="scroll-margin-top:90px">
     <h3 style="margin-bottom:14px">About This Stay</h3>
     <p class="text-secondary" id="hotel-about" style="max-width:820px"></p>
   </section>
 
-  <section style="margin-top:44px">
+  <section id="sec-amenities" style="margin-top:44px;scroll-margin-top:90px">
     <h3 style="margin-bottom:18px">Amenities & Experiences</h3>
     <div class="amenity-grid" id="amenity-grid"></div>
   </section>
@@ -103,9 +104,18 @@
     <div id="packing-output" style="margin-top:10px"></div>
   </section>
 
-  <section style="margin-top:44px">
+  <section id="sec-reviews" style="margin-top:44px;scroll-margin-top:90px">
     <h3 style="margin-bottom:18px">Guest Reviews</h3>
     <div id="reviews-list"></div>
+    <form id="review-form" class="ai-panel" style="margin-top:20px">
+      <h4>Write a Review</h4>
+      <div class="form-group" style="margin-top:14px"><label for="review-rating">Rating</label>
+        <select id="review-rating"><option value="5">5 stars</option><option value="4">4 stars</option><option value="3">3 stars</option><option value="2">2 stars</option><option value="1">1 star</option></select>
+      </div>
+      <div class="form-group"><label for="review-comment">Your Review</label><textarea id="review-comment" rows="3" maxlength="1000" required></textarea></div>
+      <button type="submit" class="btn btn-gold">Post Review</button>
+      <p id="review-message" class="text-muted" style="font-size:13px;margin-top:10px"></p>
+    </form>
   </section>
 
 </main>
@@ -116,7 +126,7 @@
   </div>
 </footer>
 
-<script>window.LUXORA_API_BASE = 'http://localhost:5000/api';</script>
+<script>window.LUXORA_API_BASE = (location.protocol === 'file:' || (['localhost', '127.0.0.1'].includes(location.hostname) && location.port !== '5000')) ? 'http://localhost:5000/api' : '/api';</script>
 <script src="assets/js/api.js"></script>
 <script src="assets/js/hotel-details.js"></script>
 <script src="assets/js/concierge.js"></script>

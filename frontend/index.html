@@ -106,7 +106,7 @@
   </div>
 </footer>
 
-<script>window.LUXORA_API_BASE = 'http://localhost:5000/api';</script>
+<script>window.LUXORA_API_BASE = (location.protocol === 'file:' || (['localhost', '127.0.0.1'].includes(location.hostname) && location.port !== '5000')) ? 'http://localhost:5000/api' : '/api';</script>
 <script src="assets/js/api.js"></script>
 <script src="assets/js/home.js"></script>
 <script src="assets/js/concierge.js"></script>

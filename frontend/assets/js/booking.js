@@ -23,6 +23,32 @@ function updateSummary() {
   document.getElementById('sum-total').textContent = money(total, bookingHotel.currency);
 }
 
+// Keeps what the visitor typed while they log in. Lives in this tab only and is cleared after booking.
+const DRAFT_KEY = 'luxora_booking_draft';
+const DRAFT_FIELDS = ['check-in', 'check-out', 'guests', 'guest-name', 'guest-email', 'guest-phone'];
+
+function saveDraft() {
+  const draft = { payment: document.querySelector('input[name="payment_method"]:checked').value };
+  DRAFT_FIELDS.forEach(id => { draft[id] = document.getElementById(id).value; });
+  try { sessionStorage.setItem(DRAFT_KEY, JSON.stringify(draft)); } catch {}
+}
+
+function restoreDraft() {
+  let draft = {};
+  try { draft = JSON.parse(sessionStorage.getItem(DRAFT_KEY)) || {}; } catch {}
+  DRAFT_FIELDS.forEach(id => { if (draft[id]) document.getElementById(id).value = draft[id]; });
+  const pay = document.querySelector(`input[name="payment_method"][value="${draft.payment || 'card'}"]`);
+  if (pay) pay.checked = true;
+
+  const user = Auth.isLoggedIn() && Auth.getUser();
+  if (user) {
+    const name = document.getElementById('guest-name');
+    const email = document.getElementById('guest-email');
+    if (!name.value) name.value = user.full_name || '';
+    if (!email.value) email.value = user.email || '';
+  }
+}
+
 async function loadBookingContext() {
   const hotelId = qs('hotelId');
   const roomId = qs('roomId');
@@ -48,7 +74,9 @@ async function loadBookingContext() {
 }
 
 document.addEventListener('DOMContentLoaded', () => {
+  restoreDraft();
   loadBookingContext();
+  document.getElementById('booking-form').addEventListener('input', saveDraft);
   document.getElementById('check-in').addEventListener('change', updateSummary);
   document.getElementById('check-out').addEventListener('change', updateSummary);
 
@@ -62,7 +90,7 @@ document.addEventListener('DOMContentLoaded', () => {
     const errEl = document.getElementById('booking-error');
     errEl.textContent = '';
 
-    if (!Auth.isLoggedIn()) { window.location.href = 'login.html'; return; }
+    if (!Auth.isLoggedIn()) { saveDraft(); Auth.goLogin(); return; }
 
     const check_in = document.getElementById('check-in').value;
     const check_out = document.getElementById('check-out').value;
@@ -78,8 +106,10 @@ document.addEventListener('DOMContentLoaded', () => {
         check_in, check_out, guests, payment_method
       };
       const booking = await BookingsAPI.create(payload);
+      try { sessionStorage.removeItem(DRAFT_KEY); } catch {}
       window.location.href = `confirmation.html?ref=${booking.booking_ref}`;
     } catch (err) {
+      if (!Auth.isLoggedIn()) { saveDraft(); Auth.goLogin(); return; }
       errEl.textContent = err.message;
     }
   });

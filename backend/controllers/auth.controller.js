@@ -16,6 +16,7 @@ exports.register = async (req, res) => {
     if (!full_name || !email || !password) {
       return res.status(400).json({ error: 'full_name, email and password are required' });
     }
+    if (String(password).length < 6) return res.status(400).json({ error: 'Password must be at least 6 characters' });
     const [existing] = await pool.query('SELECT id FROM users WHERE email = ?', [email]);
     if (existing.length) return res.status(409).json({ error: 'Email already registered' });
 
@@ -35,6 +36,7 @@ exports.register = async (req, res) => {
 exports.login = async (req, res) => {
   try {
     const { email, password } = req.body;
+    if (!email || !password) return res.status(400).json({ error: 'Email and password are required' });
     const [[user]] = await pool.query('SELECT * FROM users WHERE email = ?', [email]);
     if (!user) return res.status(401).json({ error: 'Invalid email or password' });
     const match = await bcrypt.compare(password, user.password_hash);

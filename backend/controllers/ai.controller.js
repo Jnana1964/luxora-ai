@@ -6,6 +6,9 @@ async function fallback(res, computed, err) {
   return res.json({ ...computed, ai_generated: false });
 }
 
+// These endpoints are public, so keep a request from asking for a huge plan.
+const clampDays = (d) => Math.min(14, Math.max(1, parseInt(d, 10) || 3));
+
 exports.matchExplanation = async (req, res) => {
   const { hotelId, preferences = {} } = req.body;
   try {
@@ -23,7 +26,9 @@ exports.matchExplanation = async (req, res) => {
 };
 
 exports.itinerary = async (req, res) => {
-  const { hotelId, days = 3, purpose = 'leisure' } = req.body;
+  const { hotelId } = req.body;
+  const days = clampDays(req.body.days);
+  const purpose = String(req.body.purpose || 'leisure').slice(0, 60);
   try {
     const [[hotel]] = await pool.query('SELECT * FROM hotels WHERE id = ?', [hotelId]);
     if (!hotel) return res.status(404).json({ error: 'Hotel not found' });
@@ -48,7 +53,9 @@ exports.itinerary = async (req, res) => {
 };
 
 exports.packingList = async (req, res) => {
-  const { hotelId, days = 3, purpose = 'leisure' } = req.body;
+  const { hotelId } = req.body;
+  const days = clampDays(req.body.days);
+  const purpose = String(req.body.purpose || 'leisure').slice(0, 60);
   try {
     const [[hotel]] = await pool.query('SELECT * FROM hotels WHERE id = ?', [hotelId]);
     if (!hotel) return res.status(404).json({ error: 'Hotel not found' });
@@ -69,15 +76,17 @@ exports.packingList = async (req, res) => {
 };
 
 exports.concierge = async (req, res) => {
-  const { message, history = [], context = {} } = req.body;
+  const { context = {} } = req.body;
+  const message = String(req.body.message || '').slice(0, 2000);
   if (!message) return res.status(400).json({ error: 'message is required' });
   try {
-    const reply = await ai.conciergeReply({ message, history, context });
+    const [hotels] = await pool.query('SELECT hotel_name, category, city, country, price_per_night FROM hotels');
+    const reply = await ai.conciergeReply({ message, hotels, history: Array.isArray(req.body.history) ? req.body.history.slice(0, -1) : [], context });   
     res.json({ reply, ai_generated: true });
   } catch (err) {
     console.error('Concierge AI error:', err.message);
     res.json({
-      reply: "I'm having trouble reaching the AI service right now. Please check that GEMINI_API_KEY is set in the backend .env file, or try again shortly.",
+      reply: "I'm having trouble reaching the AI service right now. Please try again in a minute. Meanwhile, the Discover page lists every stay.",
       ai_generated: false
     });
   }

@@ -8,13 +8,20 @@ function generateBookingRef() {
 exports.create = async (req, res) => {
   try {
     const { hotelId, roomId, check_in, check_out, guests, payment_method } = req.body;
+    const iso = /^\d{4}-\d{2}-\d{2}$/;
+    if (!iso.test(check_in) || !iso.test(check_out)) return res.status(400).json({ error: 'Please select check-in and check-out dates' });
+    if (check_out <= check_in) return res.status(400).json({ error: 'Check-out must be after check-in' });
+    const yesterday = new Date(Date.now() - 86400000).toISOString().slice(0, 10); // allows for time zones
+    if (check_in < yesterday) return res.status(400).json({ error: 'Check-in cannot be in the past' });
     const [[hotel]] = await pool.query('SELECT * FROM hotels WHERE id = ?', [hotelId]);
     if (!hotel) return res.status(404).json({ error: 'Hotel not found' });
 
     let nightlyRate = hotel.price_per_night;
     if (roomId) {
-      const [[room]] = await pool.query('SELECT * FROM rooms WHERE id = ?', [roomId]);
-      if (room) nightlyRate = room.price_per_night;
+      const [[room]] = await pool.query('SELECT * FROM rooms WHERE id = ? AND hotel_id = ?', [roomId, hotelId]);
+      if (!room) return res.status(400).json({ error: 'That room is not part of this hotel' });
+      if (guests > room.max_guests) return res.status(400).json({ error: `This room sleeps up to ${room.max_guests} guests` });
+      nightlyRate = room.price_per_night;
     }
 
     const nights = Math.max(1, Math.round((new Date(check_out) - new Date(check_in)) / 86400000));
@@ -58,8 +65,8 @@ exports.getByRef = async (req, res) => {
     const [[booking]] = await pool.query(
       `SELECT bookings.*, hotels.hotel_name, hotels.city, hotels.country, hotels.cover_image
        FROM bookings JOIN hotels ON hotels.id = bookings.hotel_id
-       WHERE booking_ref = ?`,
-      [req.params.ref]
+       WHERE booking_ref = ? AND bookings.user_id = ?`,
+      [req.params.ref, req.user.id]
     );
     if (!booking) return res.status(404).json({ error: 'Booking not found' });
     res.json(booking);

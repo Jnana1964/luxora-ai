@@ -107,26 +107,20 @@ Swapping Gemini for another provider touches exactly two files: `gemini.service.
 
 **Requires:** Node 18 or newer, MySQL 8, and a Gemini API key from [aistudio.google.com/apikey](https://aistudio.google.com/apikey) (optional, the app runs without one).
 
-### 1. Database
+### Run it
 
-```bash
-mysql -u root -p < backend/database/schema.sql
-mysql -u root -p < backend/database/seed.sql
-```
-
-No hotels exist until `seed.sql` runs.
-
-> On Windows PowerShell the `<` redirect does not work. Use:
-> `cmd /c "mysql -u root -p luxora_ai < backend\database\schema.sql"`
-
-### 2. Backend
+Copy `backend/.env.example` to `backend/.env`, fill in your MySQL password and a `JWT_SECRET`, then:
 
 ```bash
 cd backend
-cp .env.example .env
 npm install
-npm run dev
+npm run setup
+npm start
 ```
+
+Open `http://localhost:5000`. The backend serves the website too, so there is no second command.
+
+`npm run setup` creates the tables and loads the 16 hotels. It is safe to run again: if hotels already exist it changes nothing.
 
 | Variable | Notes |
 |---|---|
@@ -135,24 +129,13 @@ npm run dev
 | `GEMINI_API_KEY` | Optional. Without it, AI endpoints serve fallback content |
 | `GEMINI_MODEL` | Defaults to `gemini-2.5-flash` |
 | `CLIENT_ORIGIN` | The exact URL the frontend is served from, for CORS |
+| `DB_SSL` | `true` for hosted MySQL such as TiDB Cloud, empty locally |
 
 Health check: `http://localhost:5000/api/health`
 
-> `CLIENT_ORIGIN` must match the frontend origin exactly, port included. A mismatch here is the cause of almost every "Failed to fetch" on signup.
+### Deploy
 
-### 3. Frontend
-
-No build step. Serve the folder:
-
-```bash
-npx serve frontend
-```
-
-Then set the API base near the bottom of each page:
-
-```html
-<script>window.LUXORA_API_BASE = 'http://localhost:5000/api';</script>
-```
+`vercel.json` is ready: Vercel serves `frontend/` from its CDN and runs the API as one function through `api/index.js`. Set the same variables in the Vercel project settings.
 
 ---
 

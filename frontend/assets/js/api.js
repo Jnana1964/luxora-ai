@@ -12,12 +12,32 @@ const Auth = {
     try { return JSON.parse(localStorage.getItem('luxora_user')); } catch { return null; }
   },
   isLoggedIn: () => !!localStorage.getItem('luxora_token'),
-  logout: () => {
+  clear: () => {
     localStorage.removeItem('luxora_token');
     localStorage.removeItem('luxora_user');
+  },
+  // Sends the visitor to login and remembers the page, so they return to it afterwards
+  goLogin: () => {
+    const here = window.location.pathname.split('/').pop() + window.location.search;
+    window.location.href = 'login.html?next=' + encodeURIComponent(here || 'index.html');
+  },
+  // Only pages of this site are accepted, so a crafted link cannot send people elsewhere
+  nextPage: () => {
+    const next = new URLSearchParams(window.location.search).get('next') || '';
+    return /^(?!login)[a-z-]+\.html(\?[^#]*)?$/.test(next) ? next : 'index.html';
+  },
+  logout: () => {
+    Auth.clear();
+    try { sessionStorage.removeItem('luxora_booking_draft'); } catch {}
     window.location.href = 'login.html';
   }
 };
+
+// Every Login link remembers the current page
+document.addEventListener('click', (e) => {
+  const link = e.target.closest && e.target.closest('a[href="login.html"]');
+  if (link) { e.preventDefault(); Auth.goLogin(); }
+});
 
 async function apiRequest(path, { method = 'GET', body, auth = false } = {}) {
   const headers = { 'Content-Type': 'application/json' };
@@ -31,6 +51,10 @@ async function apiRequest(path, { method = 'GET', body, auth = false } = {}) {
     body: body ? JSON.stringify(body) : undefined
   });
   const data = await res.json().catch(() => ({}));
+  if (res.status === 401 && auth) {
+    Auth.clear();
+    throw new Error('Your session has ended. Please log in again.');
+  }
   if (!res.ok) throw new Error(data.error || `Request failed (${res.status})`);
   return data;
 }
@@ -54,7 +78,7 @@ const AuthAPI = {
 const BookingsAPI = {
   create: (payload) => apiRequest('/bookings', { method: 'POST', body: payload, auth: true }),
   mine: () => apiRequest('/bookings/mine', { auth: true }),
-  getByRef: (ref) => apiRequest(`/bookings/${ref}`)
+  getByRef: (ref) => apiRequest(`/bookings/${ref}`, { auth: true })
 };
 
 const FavoritesAPI = {
@@ -63,16 +87,24 @@ const FavoritesAPI = {
   remove: (hotelId) => apiRequest(`/favorites/${hotelId}`, { method: 'DELETE', auth: true })
 };
 
-const AIAPI = {
-  match: (hotelId, preferences) => apiRequest('/ai/match', { method: 'POST', body: { hotelId, preferences } }),
-  itinerary: (hotelId, days, purpose) => apiRequest('/ai/itinerary', { method: 'POST', body: { hotelId, days, purpose } }),
-  packingList: (hotelId, days, purpose) => apiRequest('/ai/packing-list', { method: 'POST', body: { hotelId, days, purpose } }),
-  concierge: (message, history, context) => apiRequest('/ai/concierge', { method: 'POST', body: { message, history, context } })
+const ReviewsAPI = {
+  create: (payload) => apiRequest('/reviews', { method: 'POST', body: payload, auth: true })
 };
 
+const AIAPI = {
+  match: (hotelId, preferences) => apiRequest('/ai/match', { method: 'POST', body: { hotelId, preferences }, auth: true }),
+  itinerary: (hotelId, days, purpose) => apiRequest('/ai/itinerary', { method: 'POST', body: { hotelId, days, purpose }, auth: true }),
+  packingList: (hotelId, days, purpose) => apiRequest('/ai/packing-list', { method: 'POST', body: { hotelId, days, purpose }, auth: true }),
+  concierge: (message, history, context) => apiRequest('/ai/concierge', { method: 'POST', body: { message, history, context }, auth: true })
+};
 function money(amount, currency = 'INR') {
   const symbol = currency === 'INR' ? '₹' : currency + ' ';
   return symbol + Number(amount).toLocaleString('en-IN');
+}
+
+// Anything typed by a visitor or written by the AI goes through this before innerHTML.
+function esc(value) {
+  return String(value ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
 }
 
 function qs(name) {

@@ -9,6 +9,10 @@ document.addEventListener('DOMContentLoaded', () => {
   document.getElementById('tab-login').addEventListener('click', () => showTab('login'));
   document.getElementById('tab-signup').addEventListener('click', () => showTab('signup'));
 
+  if (Auth.nextPage().startsWith('booking.html')) {
+    document.querySelector('.auth-card h3 + p').textContent = 'Log in or sign up to finish your booking. Your details are saved.';
+  }
+
   document.getElementById('login-form').addEventListener('submit', async (e) => {
     e.preventDefault();
     const email = document.getElementById('login-email').value;
@@ -18,7 +22,7 @@ document.addEventListener('DOMContentLoaded', () => {
     try {
       const { token, user } = await AuthAPI.login({ email, password });
       Auth.setSession(token, user);
-      window.location.href = 'index.html';
+      window.location.href = Auth.nextPage();
     } catch (err) {
       errEl.textContent = err.message;
     }
@@ -35,7 +39,7 @@ document.addEventListener('DOMContentLoaded', () => {
     try {
       const { token, user } = await AuthAPI.register({ full_name, email, password, travel_style });
       Auth.setSession(token, user);
-      window.location.href = 'index.html';
+      window.location.href = Auth.nextPage();
     } catch (err) {
       errEl.textContent = err.message;
     }
