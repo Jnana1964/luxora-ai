@@ -2,41 +2,34 @@
 
 # 🏝️ Luxora AI
 
-### A Luxury Travel Operating System
+**AI Powered Luxury Travel Platform**
 
-Discover → AI Match → Itinerary → Rooms → **Checkout** → Concierge
+Discover → AI Match → Itinerary → Room Selection → Checkout → Concierge
 
-![status](https://img.shields.io/badge/status-running-3FB950)
-![live](https://img.shields.io/badge/live-luxora--ai--travel.vercel.app-000000?logo=vercel&logoColor=white)
-![Node.js](https://img.shields.io/badge/Node.js-Express-5FA04E?logo=nodedotjs&logoColor=white)
-![MySQL](https://img.shields.io/badge/MySQL-7%20tables-4479A1?logo=mysql&logoColor=white)
-![TiDB](https://img.shields.io/badge/TiDB-Cloud-DD0031?logo=tidb&logoColor=white)
-![Gemini](https://img.shields.io/badge/Gemini-API-8E75B2?logo=googlegemini&logoColor=white)
-![Auth](https://img.shields.io/badge/Auth-JWT%20%2B%20bcrypt-000000?logo=jsonwebtokens&logoColor=white)
-![Frontend](https://img.shields.io/badge/Frontend-vanilla%20JS-F7DF1E?logo=javascript&logoColor=black)
-![offline](https://img.shields.io/badge/runs%20without-an%20API%20key-5EEAD4)
+<img src="https://img.shields.io/badge/status-deployed-brightgreen?style=flat-square" />
+<img src="https://img.shields.io/badge/JavaScript-Vanilla-F7DF1E?style=flat-square&logo=javascript&logoColor=black" />
+<img src="https://img.shields.io/badge/Node.js-Express-339933?style=flat-square&logo=nodedotjs&logoColor=white" />
+<img src="https://img.shields.io/badge/MySQL-TiDB%20Cloud-4479A1?style=flat-square&logo=mysql&logoColor=white" />
+<img src="https://img.shields.io/badge/Gemini-API-8E75B2?style=flat-square&logo=googlegemini&logoColor=white" />
+<img src="https://img.shields.io/badge/Auth-JWT-000000?style=flat-square&logo=jsonwebtokens&logoColor=white" />
+<img src="https://img.shields.io/badge/Hosted%20on-Vercel-000000?style=flat-square&logo=vercel&logoColor=white" />
 
-**Sixteen curated properties. One AI that explains why each one fits you.**
+**Discover boldly. Match intelligently. Travel beautifully.**
 
-🌐 **[Try it live](https://luxora-ai-travel.vercel.app)** · 🏨 [Browse the stays](https://luxora-ai-travel.vercel.app/discover.html) · 🚀 [Run it yourself](#-running-it) · 🧭 [Architecture](#%EF%B8%8F-architecture)
+**Live:** [luxora-ai-travel.vercel.app](https://luxora-ai-travel.vercel.app) · **API:** [luxora-ai-travel.vercel.app/api](https://luxora-ai-travel.vercel.app/api/health)
 
-*Most booking sites show you a list. This one tells you why a place suits you, then plans the trip around it.*
+<sub>Every property is fictional and no real payment is taken. AI answers use a free model quota, so each visitor has a daily allowance.</sub>
 
 </div>
 
 ---
 
-## 🌐 Live
+## 🔑 Two ways to try it
 
-**[luxora-ai-travel.vercel.app](https://luxora-ai-travel.vercel.app)**
-
-Browse, search, get AI match scores and chat with the concierge without an account. Sign up only when you want to confirm a booking, save a favourite or write a review.
-
-Two honest notes about the hosted copy.
-
-No real payment is taken. Every booking is a demo booking, and every property is fictional.
-
-It answers from a free model quota, so each visitor has a daily AI allowance. When it runs out, the site says so plainly and everything else keeps working.
+| | Link | What you get |
+|---|---|---|
+| **Just look around** | [Browse the stays](https://luxora-ai-travel.vercel.app/discover.html) | No account needed. Search all 16 properties, see AI match scores, generate an itinerary and packing list, and chat with the concierge. |
+| **Your own account** | [Create an account](https://luxora-ai-travel.vercel.app/login.html) | Confirm a booking, save favourites, write reviews and see your trips and total spend in the Control Center. |
 
 ---
 
@@ -71,7 +64,7 @@ A product that dies when its model provider is unavailable is not a product. So 
 |---|---|
 | **Backup models** | If the first Gemini model is busy or closed, the request moves on to the next one |
 | **Prepared content** | Match scores, itineraries and packing lists fall back to written content, and the concierge says it is unavailable |
-| **Daily allowance** | Visitors get 15 AI requests a day and members get 50, counted in the database, so one person cannot use up the quota for everyone |
+| **Daily allowance** | Visitors get 15 AI requests a day and members get 50, with match scores counted separately, so one person cannot use up the quota for everyone |
 
 ---
 
@@ -120,6 +113,28 @@ Swapping Gemini for another provider touches two files: the service itself and o
 
 ---
 
+## 🔌 API
+
+| Method | Endpoint | Login | Purpose |
+|---|---|:---:|---|
+| `POST` | `/api/auth/register` | No | Create an account |
+| `POST` | `/api/auth/login` | No | Log in and receive a token |
+| `GET` | `/api/auth/me` | Yes | Current user |
+| `GET` | `/api/hotels` | No | List, search, filter and sort |
+| `GET` | `/api/hotels/categories` | No | Categories with starting prices |
+| `GET` | `/api/hotels/:slug` | No | One hotel with its rooms and reviews |
+| `POST` | `/api/bookings` | Yes | Confirm a booking |
+| `GET` | `/api/bookings/mine` | Yes | Your bookings |
+| `GET` | `/api/bookings/:ref` | Yes | One of your own bookings |
+| `GET` `POST` `DELETE` | `/api/favorites` | Yes | View, save and remove favourites |
+| `POST` | `/api/reviews` | Yes | Write a review |
+| `POST` | `/api/ai/match` | No | Match score with a reason |
+| `POST` | `/api/ai/itinerary` | No | Day by day plan |
+| `POST` | `/api/ai/packing-list` | No | Packing list |
+| `POST` | `/api/ai/concierge` | No | Concierge chat |
+
+---
+
 ## 🔒 Security
 
 | Area | How it is handled |
@@ -127,7 +142,7 @@ Swapping Gemini for another provider touches two files: the service itself and o
 | **Passwords** | Hashed with bcrypt, never stored as text |
 | **Sessions** | Signed JWT tokens that expire |
 | **Bookings** | Only the person who made a booking can open it |
-| **Database** | Parameterised queries everywhere, over TLS in production |
+| **Database** | Parameterised queries for every user input, over TLS in production |
 | **User content** | Reviews and AI text are escaped before they reach the page |
 | **Secrets** | Kept in environment variables, never in this repository |
 
