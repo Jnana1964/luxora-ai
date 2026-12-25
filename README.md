@@ -24,7 +24,7 @@ Discover → AI Match → Itinerary → Room Selection → Checkout → Concierg
 
 ---
 
-**Live:** [luxora-ai-travel.vercel.app](https://luxora-ai-travel.vercel.app)
+
 
 ## 🏨 The stays
 
