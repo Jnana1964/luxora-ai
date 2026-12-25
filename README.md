@@ -24,14 +24,7 @@ Discover → AI Match → Itinerary → Room Selection → Checkout → Concierg
 
 ---
 
-## 🔑 Two ways to try it
-
-| | Link | What you get |
-|---|---|---|
-| **Just look around** | [Browse the stays](https://luxora-ai-travel.vercel.app/discover.html) | No account needed. Search all 16 properties, see AI match scores, generate an itinerary and packing list, and chat with the concierge. |
-| **Your own account** | [Create an account](https://luxora-ai-travel.vercel.app/login.html) | Confirm a booking, save favourites, write reviews and see your trips and total spend in the Control Center. |
-
----
+**Live:** [luxora-ai-travel.vercel.app](https://luxora-ai-travel.vercel.app)
 
 ## 🏨 The stays
 
