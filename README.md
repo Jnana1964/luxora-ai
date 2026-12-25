@@ -218,7 +218,7 @@ This section exists because a README that only lists what works is a sales page,
 
 **Bollu Jnana Keerthana** · B.Tech Computer Science and Engineering, SRM Institute of Science and Technology
 
-[github.com/Jnana1964](https://github.com/Jnana1964) · jnanabollu@gmail.com
+[github.com/Jnana1964](https://github.com/Jnana1964) · jnanabollu@gmail.com . [Portfolio](https://jnana1964.github.io)
 
 ## 📄 License
 
